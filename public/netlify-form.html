@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Netlify form detection</title>
+  </head>
+  <body>
+    <!-- Static detection form for the React consultation form. -->
+    <form
+      name="consultation"
+      method="POST"
+      data-netlify="true"
+      data-netlify-honeypot="bot-field"
+      hidden
+    >
+      <input type="hidden" name="form-name" value="consultation" />
+      <input name="bot-field" />
+      <input name="fullName" type="text" required maxlength="100" />
+      <input name="organization" type="text" maxlength="150" />
+      <input name="email" type="email" required maxlength="255" />
+      <input name="phone" type="tel" maxlength="30" />
+      <select name="service">
+        <option>Food Safety Consulting</option>
+        <option>HACCP Support</option>
+        <option>SQF Certification Support</option>
+        <option>Janitorial &amp; Sanitation</option>
+        <option>Sanitation Program Development</option>
+        <option>Other / Not Sure</option>
+      </select>
+      <textarea name="message" required minlength="10" maxlength="2000"></textarea>
+    </form>
+  </body>
+</html>

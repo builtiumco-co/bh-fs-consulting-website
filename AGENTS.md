@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep reusable page content in `src/data`, managed image pointers in `src/assets`, and route-specific composition in `src/routes`; this keeps client copy and temporary photography replaceable without restructuring pages.
+- Keep enquiry delivery on Netlify Forms with static detection markup and no invented application backend; the preview must never claim that an enquiry was delivered.

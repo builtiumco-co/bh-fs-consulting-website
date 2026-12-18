@@ -1,34 +1,52 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
-  Link,
   createRootRouteWithContext,
   useRouter,
   HeadContent,
   Scripts,
+  useLocation,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { ButtonLink } from "@/components/ButtonLink";
+import { Logo } from "@/components/Logo";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+    <div className="flex min-h-screen flex-col bg-background px-5 py-8 sm:px-8">
+      <Logo className="w-52" />
+      <div className="mx-auto flex w-full max-w-4xl flex-1 items-center py-16">
+        <div className="grid w-full gap-10 md:grid-cols-[0.7fr_1.3fr] md:items-center">
+          <p
+            aria-hidden="true"
+            className="font-display text-[9rem] leading-none text-secondary sm:text-[12rem]"
           >
-            Go home
-          </Link>
+            404
+          </p>
+          <div>
+            <p className="text-xs font-bold tracking-[0.18em] text-accent uppercase">
+              Page not found
+            </p>
+            <h1 className="mt-4 font-display text-5xl leading-tight">
+              Let’s get you back on track.
+            </h1>
+            <p className="mt-5 max-w-lg leading-7 text-muted-foreground">
+              The page you’re looking for may have moved or no longer exists. You can return home or
+              tell us what you need.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <ButtonLink to="/">Return Home</ButtonLink>
+              <ButtonLink to="/contact" variant="outline">
+                Contact Us
+              </ButtonLink>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -43,59 +61,60 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+    <main className="flex min-h-screen items-center justify-center bg-background px-5">
+      <div className="max-w-lg text-center">
+        <Logo className="mx-auto mb-12 w-52" />
+        <h1 className="font-display text-4xl">This page didn’t load</h1>
+        <p className="mt-4 leading-7 text-muted-foreground">
+          Something went wrong. Please try again, or return to the homepage.
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
           <button
+            type="button"
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="min-h-12 rounded-sm bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground hover:bg-accent/90"
           >
             Try again
           </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            Go home
-          </a>
+          <ButtonLink to="/" variant="outline">
+            Return Home
+          </ButtonLink>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "BH FS Consulting | Food Safety & Sanitation Experts" },
+      {
+        name: "description",
+        content:
+          "Professional food safety consulting and commercial sanitation services from BH FS Consulting.",
+      },
+      { name: "author", content: "BH FS Consulting Services LLC" },
+      { name: "theme-color", content: "#f8f5ee" },
+      { property: "og:title", content: "BH FS Consulting Services LLC" },
+      { property: "og:description", content: "Protecting People. Strengthening Businesses." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
+      { rel: "stylesheet", href: appCss },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: appCss,
+        href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
   shellComponent: RootShell,
@@ -118,13 +137,30 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+function ScrollManager() {
+  const location = useLocation();
+  useEffect(() => {
+    if (!location.hash) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [location.pathname, location.hash]);
+  return null;
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <ScrollManager />
+      <a
+        href="#main-content"
+        className="fixed top-3 left-3 z-[100] -translate-y-24 rounded-sm bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground transition-transform focus:translate-y-0"
+      >
+        Skip to main content
+      </a>
+      <SiteHeader />
+      <main id="main-content" tabIndex={-1}>
+        <Outlet />
+      </main>
+      <SiteFooter />
     </QueryClientProvider>
   );
 }

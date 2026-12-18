@@ -10,33 +10,144 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as FoodSafetyRouteImport } from './routes/food-safety'
+import { Route as JanitorialSanitationRouteImport } from './routes/janitorial-sanitation'
+import { Route as InsightsIndexRouteImport } from './routes/insights.index'
+import { Route as InsightsImportanceOfSanitationProceduresRouteImport } from './routes/insights.importance-of-sanitation-procedures'
+import { Route as InsightsSqfCertificationPreparationRouteImport } from './routes/insights.sqf-certification-preparation'
+import { Route as InsightsUnderstandingHaccpRouteImport } from './routes/insights.understanding-haccp'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FoodSafetyRoute = FoodSafetyRouteImport.update({
+  id: '/food-safety',
+  path: '/food-safety',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JanitorialSanitationRoute = JanitorialSanitationRouteImport.update({
+  id: '/janitorial-sanitation',
+  path: '/janitorial-sanitation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsightsIndexRoute = InsightsIndexRouteImport.update({
+  id: '/insights/',
+  path: '/insights/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsightsImportanceOfSanitationProceduresRoute =
+  InsightsImportanceOfSanitationProceduresRouteImport.update({
+    id: '/insights/importance-of-sanitation-procedures',
+    path: '/insights/importance-of-sanitation-procedures',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const InsightsSqfCertificationPreparationRoute =
+  InsightsSqfCertificationPreparationRouteImport.update({
+    id: '/insights/sqf-certification-preparation',
+    path: '/insights/sqf-certification-preparation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const InsightsUnderstandingHaccpRoute =
+  InsightsUnderstandingHaccpRouteImport.update({
+    id: '/insights/understanding-haccp',
+    path: '/insights/understanding-haccp',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/food-safety': typeof FoodSafetyRoute
+  '/janitorial-sanitation': typeof JanitorialSanitationRoute
+  '/insights/importance-of-sanitation-procedures': typeof InsightsImportanceOfSanitationProceduresRoute
+  '/insights/sqf-certification-preparation': typeof InsightsSqfCertificationPreparationRoute
+  '/insights/understanding-haccp': typeof InsightsUnderstandingHaccpRoute
+  '/insights/': typeof InsightsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/food-safety': typeof FoodSafetyRoute
+  '/janitorial-sanitation': typeof JanitorialSanitationRoute
+  '/insights/importance-of-sanitation-procedures': typeof InsightsImportanceOfSanitationProceduresRoute
+  '/insights/sqf-certification-preparation': typeof InsightsSqfCertificationPreparationRoute
+  '/insights/understanding-haccp': typeof InsightsUnderstandingHaccpRoute
+  '/insights': typeof InsightsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/food-safety': typeof FoodSafetyRoute
+  '/janitorial-sanitation': typeof JanitorialSanitationRoute
+  '/insights/importance-of-sanitation-procedures': typeof InsightsImportanceOfSanitationProceduresRoute
+  '/insights/sqf-certification-preparation': typeof InsightsSqfCertificationPreparationRoute
+  '/insights/understanding-haccp': typeof InsightsUnderstandingHaccpRoute
+  '/insights/': typeof InsightsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/food-safety'
+    | '/janitorial-sanitation'
+    | '/insights/importance-of-sanitation-procedures'
+    | '/insights/sqf-certification-preparation'
+    | '/insights/understanding-haccp'
+    | '/insights/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/food-safety'
+    | '/janitorial-sanitation'
+    | '/insights/importance-of-sanitation-procedures'
+    | '/insights/sqf-certification-preparation'
+    | '/insights/understanding-haccp'
+    | '/insights'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/food-safety'
+    | '/janitorial-sanitation'
+    | '/insights/importance-of-sanitation-procedures'
+    | '/insights/sqf-certification-preparation'
+    | '/insights/understanding-haccp'
+    | '/insights/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ContactRoute: typeof ContactRoute
+  FoodSafetyRoute: typeof FoodSafetyRoute
+  JanitorialSanitationRoute: typeof JanitorialSanitationRoute
+  InsightsImportanceOfSanitationProceduresRoute: typeof InsightsImportanceOfSanitationProceduresRoute
+  InsightsSqfCertificationPreparationRoute: typeof InsightsSqfCertificationPreparationRoute
+  InsightsUnderstandingHaccpRoute: typeof InsightsUnderstandingHaccpRoute
+  InsightsIndexRoute: typeof InsightsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +159,77 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/food-safety': {
+      id: '/food-safety'
+      path: '/food-safety'
+      fullPath: '/food-safety'
+      preLoaderRoute: typeof FoodSafetyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/janitorial-sanitation': {
+      id: '/janitorial-sanitation'
+      path: '/janitorial-sanitation'
+      fullPath: '/janitorial-sanitation'
+      preLoaderRoute: typeof JanitorialSanitationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights/': {
+      id: '/insights/'
+      path: '/insights'
+      fullPath: '/insights/'
+      preLoaderRoute: typeof InsightsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights/importance-of-sanitation-procedures': {
+      id: '/insights/importance-of-sanitation-procedures'
+      path: '/insights/importance-of-sanitation-procedures'
+      fullPath: '/insights/importance-of-sanitation-procedures'
+      preLoaderRoute: typeof InsightsImportanceOfSanitationProceduresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights/sqf-certification-preparation': {
+      id: '/insights/sqf-certification-preparation'
+      path: '/insights/sqf-certification-preparation'
+      fullPath: '/insights/sqf-certification-preparation'
+      preLoaderRoute: typeof InsightsSqfCertificationPreparationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights/understanding-haccp': {
+      id: '/insights/understanding-haccp'
+      path: '/insights/understanding-haccp'
+      fullPath: '/insights/understanding-haccp'
+      preLoaderRoute: typeof InsightsUnderstandingHaccpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ContactRoute: ContactRoute,
+  FoodSafetyRoute: FoodSafetyRoute,
+  JanitorialSanitationRoute: JanitorialSanitationRoute,
+  InsightsImportanceOfSanitationProceduresRoute:
+    InsightsImportanceOfSanitationProceduresRoute,
+  InsightsSqfCertificationPreparationRoute:
+    InsightsSqfCertificationPreparationRoute,
+  InsightsUnderstandingHaccpRoute: InsightsUnderstandingHaccpRoute,
+  InsightsIndexRoute: InsightsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
