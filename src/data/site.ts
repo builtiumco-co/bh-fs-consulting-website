@@ -130,3 +130,10 @@ export const values = [
       "Recognizing that safer food and cleaner environments support the well-being of others.",
   },
 ] as const;
+
+export const vsbeCredential = {
+  badgeLabel: "VSBE Program",
+  title: "Veteran-Owned Small Business Enterprise (VSBE)",
+  description:
+    "Recognised under the Veteran-Owned Small Business Enterprise (VSBE) programme, reflecting BH FS Consulting Services LLC’s veteran-owned leadership and commitment to accountable, high-standard service.",
+} as const;

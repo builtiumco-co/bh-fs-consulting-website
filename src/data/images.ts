@@ -1,6 +1,7 @@
 import logoImage from "@/assets/bh-fs-consulting-logo.svg";
 import headshotImage from "@/assets/bridget pic.webp";
 import vegetableProcessingImage from "@/assets/vegetable-processing-plant-upscaled.webp";
+import vsbeSealImage from "@/assets/VSBE Program Seal.webp";
 import commercialKitchen800 from "@/assets/images/commercial-kitchen-800.asset.json";
 import commercialKitchen1600 from "@/assets/images/commercial-kitchen-1600.asset.json";
 import foodInspection800 from "@/assets/images/food-inspection-800.asset.json";
@@ -124,4 +125,11 @@ export const images = {
     "Protective-gloved sanitation specialist wiping a stainless steel sink and fixtures",
     "https://www.pexels.com/photo/person-in-latex-gloves-cleaning-washbasin-4098885/",
   ),
+} as const;
+
+export const vsbeSeal = {
+  src: vsbeSealImage,
+  alt: "Official Veteran-Owned Small Business Enterprise (VSBE) Program seal",
+  width: 400,
+  height: 400,
 } as const;

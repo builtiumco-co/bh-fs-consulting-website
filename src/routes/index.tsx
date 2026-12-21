@@ -19,8 +19,14 @@ import { FounderFeature } from "@/components/FounderFeature";
 import { Eyebrow, SectionHeading } from "@/components/SectionHeading";
 import { StockPhoto } from "@/components/StockPhoto";
 import { generalFaqs } from "@/data/faqs";
-import { images } from "@/data/images";
-import { audiences, foodSafetyServices, sanitationServices, trustPoints } from "@/data/site";
+import { images, vsbeSeal } from "@/data/images";
+import {
+  audiences,
+  foodSafetyServices,
+  sanitationServices,
+  trustPoints,
+  vsbeCredential,
+} from "@/data/site";
 import { organizationSchema, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
@@ -120,11 +126,11 @@ function HomePage() {
         aria-label="Experience and credentials"
         className="bg-primary text-primary-foreground"
       >
-        <div className="mx-auto grid max-w-[1440px] grid-cols-2 px-5 sm:px-8 lg:grid-cols-4 lg:px-14 xl:px-20">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-2 px-5 sm:px-8 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto] lg:px-14 xl:px-20">
           {trustPoints.map((point, index) => (
             <div
               key={point.label}
-              className={`py-7 sm:py-8 ${index % 2 === 0 ? "border-r border-primary-foreground/15 pr-4" : "pl-5"} ${index < 2 ? "border-b border-primary-foreground/15 lg:border-b-0" : ""} ${index === 1 ? "lg:pr-4 lg:pl-7" : ""} ${index === 2 ? "lg:px-7" : ""} ${index === 3 ? "lg:pl-7" : ""}`}
+              className={`py-7 sm:py-8 ${index % 2 === 0 ? "border-r border-primary-foreground/15 pr-4" : "pl-5"} ${index < 2 ? "border-b border-primary-foreground/15 lg:border-b-0" : ""} ${index === 1 ? "lg:border-r lg:pr-4 lg:pl-7" : ""} ${index === 2 ? "lg:px-7" : ""} ${index === 3 ? "lg:border-r lg:pr-7 lg:pl-7" : ""}`}
             >
               <p className="font-display text-2xl sm:text-3xl">{point.value}</p>
               <p className="mt-1 text-xs leading-5 text-primary-foreground/65 sm:text-sm">
@@ -132,6 +138,21 @@ function HomePage() {
               </p>
             </div>
           ))}
+          <div className="col-span-2 flex items-center gap-4 border-t border-primary-foreground/15 py-6 sm:py-7 lg:col-span-1 lg:border-t-0 lg:py-6 lg:pl-7">
+            <img
+              src={vsbeSeal.src}
+              alt={vsbeSeal.alt}
+              width={vsbeSeal.width}
+              height={vsbeSeal.height}
+              className="size-14 shrink-0 rounded-full bg-white p-0.5 shadow-sm sm:size-16"
+            />
+            <div>
+              <p className="font-display text-xl sm:text-2xl">{vsbeCredential.badgeLabel}</p>
+              <p className="mt-0.5 text-xs leading-5 text-primary-foreground/65 sm:text-sm">
+                Veteran-Owned Small Business
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 

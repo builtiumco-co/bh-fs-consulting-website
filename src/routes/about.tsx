@@ -5,8 +5,8 @@ import { ConsultationCta } from "@/components/ConsultationCta";
 import { FounderFeature } from "@/components/FounderFeature";
 import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
-import { images } from "@/data/images";
-import { values } from "@/data/site";
+import { images, vsbeSeal } from "@/data/images";
+import { values, vsbeCredential } from "@/data/site";
 import { breadcrumbSchema, organizationSchema, pageHead, personSchema } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
@@ -85,6 +85,22 @@ function AboutPage() {
                 <p className="text-sm font-semibold leading-6">{credential.text}</p>
               </div>
             ))}
+          </div>
+          <div className="mt-8 flex flex-col items-start gap-5 border-t border-primary/15 pt-8 sm:flex-row sm:items-center lg:ml-[44%]">
+            <img
+              src={vsbeSeal.src}
+              alt={vsbeSeal.alt}
+              width={vsbeSeal.width}
+              height={vsbeSeal.height}
+              loading="lazy"
+              className="size-20 shrink-0 rounded-full bg-white p-0.5 shadow-sm sm:size-24"
+            />
+            <div>
+              <h3 className="font-display text-2xl text-foreground">{vsbeCredential.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                {vsbeCredential.description}
+              </p>
+            </div>
           </div>
         </div>
       </section>

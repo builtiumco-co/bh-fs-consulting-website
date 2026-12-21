@@ -2,7 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
 
 import { Logo } from "@/components/Logo";
-import { email, phoneDisplay, phoneHref } from "@/data/site";
+import { vsbeSeal } from "@/data/images";
+import { email, phoneDisplay, phoneHref, vsbeCredential } from "@/data/site";
 
 const footerLinks = [
   { label: "Food Safety Consulting", to: "/food-safety" },
@@ -30,6 +31,17 @@ export function SiteFooter() {
             <p className="mt-5 text-xs font-bold tracking-[0.16em] text-background/85 uppercase">
               Veteran-Owned. Community-Driven.
             </p>
+            <div className="mt-6 flex items-center gap-3">
+              <img
+                src={vsbeSeal.src}
+                alt={vsbeSeal.alt}
+                width={vsbeSeal.width}
+                height={vsbeSeal.height}
+                loading="lazy"
+                className="size-11 shrink-0 rounded-full bg-white p-0.5"
+              />
+              <span className="text-xs leading-5 text-background/65">{vsbeCredential.title}</span>
+            </div>
           </div>
           <div>
             <h2 className="text-xs font-bold tracking-[0.18em] text-background/50 uppercase">
