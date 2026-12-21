@@ -100,7 +100,7 @@ function HomePage() {
           </div>
           <div className="relative min-h-[420px] overflow-hidden sm:min-h-[560px] lg:min-h-full">
             <StockPhoto
-              image={images.poultryProcessing}
+              image={images.vegetableProcessing}
               eager
               className="animate-enter-delay object-[50%_center]"
               sizes="(max-width: 1024px) 100vw, 46vw"
