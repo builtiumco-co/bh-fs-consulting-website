@@ -13,10 +13,10 @@ export function Logo({ className, onClick }: { className?: string; onClick?: () 
     >
       <img
         src={logo}
-        alt="BH FS Consulting"
-        width="1342"
-        height="374"
-        className={cn("h-auto w-48 max-w-full bg-transparent", className)}
+        alt="BH FS Consulting business logo"
+        width="1200"
+        height="1200"
+        className={cn("h-14 w-auto max-w-full bg-transparent", className)}
       />
     </Link>
   );

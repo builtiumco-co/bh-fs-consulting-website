@@ -20,8 +20,8 @@ export function StockPhoto({
       srcSet={image.srcSet}
       sizes={sizes}
       alt={image.alt}
-      width="1600"
-      height="1067"
+      width={image.width}
+      height={image.height}
       loading={eager ? "eager" : "lazy"}
       fetchPriority={eager ? "high" : "auto"}
       decoding="async"

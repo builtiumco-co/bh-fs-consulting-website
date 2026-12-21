@@ -14,6 +14,8 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FoodSafetyRouteImport } from './routes/food-safety'
 import { Route as JanitorialSanitationRouteImport } from './routes/janitorial-sanitation'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as TermsOfUseRouteImport } from './routes/terms-of-use'
 import { Route as InsightsIndexRouteImport } from './routes/insights.index'
 import { Route as InsightsImportanceOfSanitationProceduresRouteImport } from './routes/insights.importance-of-sanitation-procedures'
 import { Route as InsightsSqfCertificationPreparationRouteImport } from './routes/insights.sqf-certification-preparation'
@@ -42,6 +44,16 @@ const FoodSafetyRoute = FoodSafetyRouteImport.update({
 const JanitorialSanitationRoute = JanitorialSanitationRouteImport.update({
   id: '/janitorial-sanitation',
   path: '/janitorial-sanitation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsOfUseRoute = TermsOfUseRouteImport.update({
+  id: '/terms-of-use',
+  path: '/terms-of-use',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InsightsIndexRoute = InsightsIndexRouteImport.update({
@@ -74,6 +86,8 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/food-safety': typeof FoodSafetyRoute
   '/janitorial-sanitation': typeof JanitorialSanitationRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/terms-of-use': typeof TermsOfUseRoute
   '/insights/importance-of-sanitation-procedures': typeof InsightsImportanceOfSanitationProceduresRoute
   '/insights/sqf-certification-preparation': typeof InsightsSqfCertificationPreparationRoute
   '/insights/understanding-haccp': typeof InsightsUnderstandingHaccpRoute
@@ -85,6 +99,8 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/food-safety': typeof FoodSafetyRoute
   '/janitorial-sanitation': typeof JanitorialSanitationRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/terms-of-use': typeof TermsOfUseRoute
   '/insights/importance-of-sanitation-procedures': typeof InsightsImportanceOfSanitationProceduresRoute
   '/insights/sqf-certification-preparation': typeof InsightsSqfCertificationPreparationRoute
   '/insights/understanding-haccp': typeof InsightsUnderstandingHaccpRoute
@@ -97,6 +113,8 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/food-safety': typeof FoodSafetyRoute
   '/janitorial-sanitation': typeof JanitorialSanitationRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/terms-of-use': typeof TermsOfUseRoute
   '/insights/importance-of-sanitation-procedures': typeof InsightsImportanceOfSanitationProceduresRoute
   '/insights/sqf-certification-preparation': typeof InsightsSqfCertificationPreparationRoute
   '/insights/understanding-haccp': typeof InsightsUnderstandingHaccpRoute
@@ -110,6 +128,8 @@ export interface FileRouteTypes {
     | '/contact'
     | '/food-safety'
     | '/janitorial-sanitation'
+    | '/privacy-policy'
+    | '/terms-of-use'
     | '/insights/importance-of-sanitation-procedures'
     | '/insights/sqf-certification-preparation'
     | '/insights/understanding-haccp'
@@ -121,6 +141,8 @@ export interface FileRouteTypes {
     | '/contact'
     | '/food-safety'
     | '/janitorial-sanitation'
+    | '/privacy-policy'
+    | '/terms-of-use'
     | '/insights/importance-of-sanitation-procedures'
     | '/insights/sqf-certification-preparation'
     | '/insights/understanding-haccp'
@@ -132,6 +154,8 @@ export interface FileRouteTypes {
     | '/contact'
     | '/food-safety'
     | '/janitorial-sanitation'
+    | '/privacy-policy'
+    | '/terms-of-use'
     | '/insights/importance-of-sanitation-procedures'
     | '/insights/sqf-certification-preparation'
     | '/insights/understanding-haccp'
@@ -144,6 +168,8 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   FoodSafetyRoute: typeof FoodSafetyRoute
   JanitorialSanitationRoute: typeof JanitorialSanitationRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  TermsOfUseRoute: typeof TermsOfUseRoute
   InsightsImportanceOfSanitationProceduresRoute: typeof InsightsImportanceOfSanitationProceduresRoute
   InsightsSqfCertificationPreparationRoute: typeof InsightsSqfCertificationPreparationRoute
   InsightsUnderstandingHaccpRoute: typeof InsightsUnderstandingHaccpRoute
@@ -187,6 +213,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JanitorialSanitationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms-of-use': {
+      id: '/terms-of-use'
+      path: '/terms-of-use'
+      fullPath: '/terms-of-use'
+      preLoaderRoute: typeof TermsOfUseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/insights/': {
       id: '/insights/'
       path: '/insights'
@@ -224,6 +264,8 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   FoodSafetyRoute: FoodSafetyRoute,
   JanitorialSanitationRoute: JanitorialSanitationRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
+  TermsOfUseRoute: TermsOfUseRoute,
   InsightsImportanceOfSanitationProceduresRoute:
     InsightsImportanceOfSanitationProceduresRoute,
   InsightsSqfCertificationPreparationRoute:

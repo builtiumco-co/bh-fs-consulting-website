@@ -9,6 +9,16 @@ import { articles, type Article } from "@/data/insights";
 
 export function ArticlePage({ article }: { article: Article }) {
   const related = articles.filter((item) => item.slug !== article.slug);
+  const serviceLink =
+    article.category === "Sanitation"
+      ? {
+          to: "/janitorial-sanitation" as const,
+          label: "commercial sanitation services",
+        }
+      : {
+          to: "/food-safety" as const,
+          label: "food safety consulting services",
+        };
 
   return (
     <>
@@ -94,6 +104,16 @@ export function ArticlePage({ article }: { article: Article }) {
                 <p className="mt-3 text-base leading-7 text-muted-foreground">
                   BH FS Consulting can discuss your specific food safety, compliance or sanitation
                   requirements.
+                </p>
+                <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                  Explore our{" "}
+                  <Link
+                    to={serviceLink.to}
+                    className="font-semibold text-primary hover:text-accent"
+                  >
+                    {serviceLink.label}
+                  </Link>{" "}
+                  for practical support.
                 </p>
                 <ButtonLink to="/contact" className="mt-6">
                   Request a Consultation

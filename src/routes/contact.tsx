@@ -4,15 +4,21 @@ import { Mail, Phone, ShieldCheck } from "lucide-react";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { Eyebrow } from "@/components/SectionHeading";
 import { email, phoneDisplay, phoneHref } from "@/data/site";
-import { pageHead } from "@/lib/seo";
+import { breadcrumbSchema, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
   head: () =>
     pageHead({
       title: "Contact BH FS Consulting | Request a Consultation",
       description:
-        "Contact BH FS Consulting to discuss food safety consulting, HACCP support, SQF certification preparation or professional sanitation services.",
+        "Contact BH FS Consulting for professional food safety consulting, HACCP support, SQF certification assistance and commercial sanitation services.",
       path: "/contact",
+      schema: [
+        breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact" },
+        ]),
+      ],
     }),
   component: ContactPage,
 });
@@ -28,9 +34,8 @@ function ContactPage() {
               Let’s Talk About Your Business.
             </h1>
             <p className="mt-7 max-w-2xl text-lg leading-8 text-muted-foreground">
-              Whether you need food safety consulting, sanitation services or professional guidance,
-              we’d be happy to hear from you. Tell us what you need, and let’s discuss how BH FS
-              Consulting can help.
+              Contact BH FS Consulting to discuss your food safety consulting, HACCP planning, SQF
+              certification support or commercial sanitation requirements.
             </p>
           </div>
           <div className="border-t-2 border-accent pt-6 lg:pb-2">

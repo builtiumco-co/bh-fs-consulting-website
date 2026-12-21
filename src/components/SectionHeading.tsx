@@ -33,7 +33,6 @@ export function SectionHeading({
   return (
     <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-      {align === "center" && eyebrow ? null : null}
       <h2 className="font-display text-4xl leading-[1.08] tracking-[-0.02em] text-foreground sm:text-5xl">
         {title}
       </h2>

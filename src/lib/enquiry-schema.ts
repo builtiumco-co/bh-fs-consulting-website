@@ -1,5 +1,14 @@
 import { z } from "zod";
 
+export const enquiryServices = [
+  "Food Safety Consulting",
+  "HACCP Support",
+  "SQF Certification Support",
+  "Janitorial & Sanitation",
+  "Sanitation Program Development",
+  "Other / Not Sure",
+] as const;
+
 export const enquirySchema = z.object({
   fullName: z
     .string()
@@ -20,7 +29,12 @@ export const enquirySchema = z.object({
       (value) => !value || /^[+\d\s().-]+$/.test(value),
       "Please enter a valid phone number.",
     ),
-  service: z.string().max(80),
+  service: z
+    .string()
+    .refine(
+      (value) => value === "" || (enquiryServices as readonly string[]).includes(value),
+      "Please select a valid service.",
+    ),
   message: z
     .string()
     .trim()

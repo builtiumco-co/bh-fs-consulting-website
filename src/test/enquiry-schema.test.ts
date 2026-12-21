@@ -33,4 +33,10 @@ describe("consultation enquiry validation", () => {
   it("requires enough detail to understand the request", () => {
     expect(enquirySchema.safeParse({ ...validEnquiry, message: "Help" }).success).toBe(false);
   });
+
+  it("rejects an unlisted service option", () => {
+    expect(enquirySchema.safeParse({ ...validEnquiry, service: "Unlisted Service" }).success).toBe(
+      false,
+    );
+  });
 });

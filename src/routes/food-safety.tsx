@@ -1,22 +1,37 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Award, Check, GraduationCap, ShieldCheck, Star } from "lucide-react";
 
 import { ConsultationCta } from "@/components/ConsultationCta";
+import { FaqSection } from "@/components/FaqSection";
 import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ServiceList } from "@/components/ServiceList";
 import { StockPhoto } from "@/components/StockPhoto";
+import { foodSafetyFaqs } from "@/data/faqs";
 import { images } from "@/data/images";
 import { foodSafetyServices } from "@/data/site";
-import { pageHead } from "@/lib/seo";
+import { breadcrumbSchema, pageHead, serviceSchema } from "@/lib/seo";
 
 export const Route = createFileRoute("/food-safety")({
   head: () =>
     pageHead({
-      title: "Food Safety Consulting & HACCP Support | BH FS Consulting",
+      title: "Food Safety Consulting & HACCP Support | BH FS",
       description:
-        "HACCP plan development, SQF certification support, preventive controls, regulatory compliance reviews and ServSafe instruction from an experienced food scientist.",
+        "Get professional food safety consulting, HACCP plan development, SQF certification support, preventive controls and ServSafe instruction from BH FS Consulting.",
       path: "/food-safety",
+      schema: [
+        serviceSchema({
+          name: "Food Safety Consulting",
+          description:
+            "Professional food safety consulting, HACCP plan development, SQF certification support, preventive controls and ServSafe instruction.",
+          path: "/food-safety",
+          services: foodSafetyServices.map((service) => service.title),
+        }),
+        breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Food Safety Consulting", path: "/food-safety" },
+        ]),
+      ],
     }),
   component: FoodSafetyPage,
 });
@@ -36,7 +51,7 @@ function FoodSafetyPage() {
         eyebrow="FOOD SAFETY CONSULTING"
         title="Stronger Food Safety Starts With the Right Expertise."
         copy="Protect your customers, strengthen your food safety systems and approach compliance with greater confidence. BH FS Consulting provides professional food safety guidance and support to food businesses and manufacturers."
-        image={images.foodInspection}
+        image={images.vegetableProcessing}
         cta="Discuss Your Food Safety Needs"
       />
 
@@ -49,14 +64,31 @@ function FoodSafetyPage() {
             />
             <div className="mt-7 space-y-5 leading-8 text-muted-foreground">
               <p>
-                Businesses that produce, prepare and handle food have a responsibility to protect
-                consumers. Effective food safety systems help identify risks, establish appropriate
-                controls and support consistent practices across an operation.
+                BH FS Consulting provides food safety consulting services to help food businesses
+                strengthen their food safety systems and operational practices. Services include
+                HACCP plan development, SQF certification support, regulatory compliance audits,
+                preventive controls and ServSafe instruction and proctoring.
               </p>
               <p>
-                BH FS Consulting brings more than 26 years of food safety and quality assurance
-                experience to that work—combining scientific understanding with a practical
-                appreciation for day-to-day operations.
+                Learn more about{" "}
+                <Link
+                  to="/insights/understanding-haccp"
+                  className="font-semibold text-primary hover:text-accent"
+                >
+                  HACCP planning
+                </Link>{" "}
+                and{" "}
+                <Link
+                  to="/insights/sqf-certification-preparation"
+                  className="font-semibold text-primary hover:text-accent"
+                >
+                  SQF certification preparation
+                </Link>
+                .
+              </p>
+              <p>
+                We combine more than 26 years of food safety and quality assurance experience with a
+                practical understanding of day-to-day operations.
               </p>
             </div>
           </div>
@@ -99,6 +131,8 @@ function FoodSafetyPage() {
           </div>
         </div>
       </section>
+
+      <FaqSection title="Food Safety Consulting Questions" faqs={foodSafetyFaqs} surface="muted" />
 
       <ConsultationCta
         title="Let’s Strengthen Your Food Safety Program."

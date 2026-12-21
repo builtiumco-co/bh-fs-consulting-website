@@ -17,6 +17,8 @@ describe("App routing", () => {
     "/insights/sqf-certification-preparation",
     "/insights/importance-of-sanitation-procedures",
     "/contact",
+    "/privacy-policy",
+    "/terms-of-use",
   ])("matches the content route %s instead of falling back to not found", (path) => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 

@@ -1,22 +1,37 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check, ClipboardList, ScanSearch, SprayCan, Users } from "lucide-react";
 
 import { ConsultationCta } from "@/components/ConsultationCta";
+import { FaqSection } from "@/components/FaqSection";
 import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ServiceList } from "@/components/ServiceList";
 import { StockPhoto } from "@/components/StockPhoto";
+import { sanitationFaqs } from "@/data/faqs";
 import { images } from "@/data/images";
 import { sanitationServices } from "@/data/site";
-import { pageHead } from "@/lib/seo";
+import { breadcrumbSchema, pageHead, serviceSchema } from "@/lib/seo";
 
 export const Route = createFileRoute("/janitorial-sanitation")({
   head: () =>
     pageHead({
-      title: "Commercial Janitorial & Sanitation Services | BH FS Consulting",
+      title: "Commercial Cleaning & Sanitation Services | BH FS",
       description:
-        "Professional commercial cleaning, food facility sanitation, SSOP development, deep cleaning, verification monitoring and staff sanitation training.",
+        "Explore commercial cleaning, food facility sanitation, deep cleaning, SSOP development and sanitation training services from BH FS Consulting.",
       path: "/janitorial-sanitation",
+      schema: [
+        serviceSchema({
+          name: "Commercial Cleaning & Sanitation Services",
+          description:
+            "Commercial cleaning, food facility sanitation, deep cleaning, sanitation program development, verification and staff training.",
+          path: "/janitorial-sanitation",
+          services: sanitationServices.map((service) => service.title),
+        }),
+        breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Commercial Sanitation", path: "/janitorial-sanitation" },
+        ]),
+      ],
     }),
   component: JanitorialPage,
 });
@@ -63,9 +78,20 @@ function JanitorialPage() {
           />
           <div className="space-y-5 leading-8 text-muted-foreground lg:pt-10">
             <p>
-              A facility that looks clean is not necessarily supported by consistent hygienic
-              practices. Effective sanitation depends on suitable procedures, knowledgeable staff
-              and a program designed around the facility’s actual needs.
+              BH FS Consulting offers professional janitorial and sanitation services designed to
+              support clean, hygienic and well-maintained commercial environments. Services include
+              commercial facility cleaning, food facility sanitation, deep cleaning, sanitation
+              program development, verification and staff training.
+            </p>
+            <p>
+              Read{" "}
+              <Link
+                to="/insights/importance-of-sanitation-procedures"
+                className="font-semibold text-primary hover:text-accent"
+              >
+                why written sanitation procedures matter
+              </Link>{" "}
+              for guidance on SSOPs, responsibilities and verification.
             </p>
             <p>
               From food processing environments and commercial kitchens to offices and warehouses,
@@ -115,6 +141,8 @@ function JanitorialPage() {
           </div>
         </div>
       </section>
+
+      <FaqSection title="Janitorial & Sanitation Questions" faqs={sanitationFaqs} surface="muted" />
 
       <ConsultationCta
         title="Let’s Create a Cleaner, Safer Environment."

@@ -7,15 +7,23 @@ import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
 import { images } from "@/data/images";
 import { values } from "@/data/site";
-import { pageHead } from "@/lib/seo";
+import { breadcrumbSchema, organizationSchema, pageHead, personSchema } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
   head: () =>
     pageHead({
-      title: "About BH FS Consulting | Experience & Expertise",
+      title: "About BH FS Consulting | Food Safety Expertise",
       description:
-        "Meet Dr. B. Hagens, a retired U.S. Army veteran and PhD food scientist with over 26 years of food safety and quality assurance experience.",
+        "Meet Dr. B. Hagens-Akinde, founder of BH FS Consulting, a veteran-owned business led by a food scientist with over 26 years of food safety experience.",
       path: "/about",
+      schema: [
+        organizationSchema,
+        personSchema,
+        breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+        ]),
+      ],
     }),
   component: AboutPage,
 });
@@ -45,10 +53,12 @@ function AboutPage() {
           <div className="space-y-5 text-lg leading-8 text-muted-foreground lg:pt-10">
             <p>
               BH FS Consulting Services LLC is a veteran-owned business providing food safety
-              consulting and professional janitorial and sanitation services.
+              consulting and professional janitorial and sanitation services. Led by Dr. B.
+              Hagens-Akinde, a retired U.S. Army veteran with a PhD in Food Science and Technology
+              and over 26 years of food safety and quality assurance experience.
             </p>
             <p>
-              The company is led by Dr. B. Hagens, a retired U.S. Army veteran and PhD food
+              The company is led by Dr. B. Hagens-Akinde, a retired U.S. Army veteran and PhD food
               scientist with more than 26 years of experience in food safety and quality assurance.
               She holds a PhD in Food Science and Technology from the University of Maryland Eastern
               Shore.

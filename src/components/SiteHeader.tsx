@@ -80,7 +80,7 @@ export function SiteHeader() {
         </div>
       </div>
       <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between gap-5 px-5 sm:px-8 lg:h-[86px] lg:px-14 xl:px-20">
-        <Logo className="w-[172px] sm:w-48" />
+        <Logo className="h-14 w-auto sm:h-16" />
         <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex xl:gap-8">
           {navigation.map((item) => (
             <Link
@@ -129,7 +129,7 @@ export function SiteHeader() {
             className="absolute inset-y-0 right-0 flex w-[min(90vw,420px)] flex-col overflow-y-auto bg-background px-6 py-6 shadow-2xl"
           >
             <div className="flex items-center justify-between">
-              <Logo className="w-44" onClick={() => setOpen(false)} />
+              <Logo className="h-14 w-auto" onClick={() => setOpen(false)} />
               <button
                 ref={closeButton}
                 type="button"

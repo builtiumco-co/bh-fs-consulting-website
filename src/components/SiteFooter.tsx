@@ -10,6 +10,8 @@ const footerLinks = [
   { label: "About", to: "/about" },
   { label: "Insights", to: "/insights" },
   { label: "Contact", to: "/contact" },
+  { label: "Privacy Policy", to: "/privacy-policy" },
+  { label: "Terms of Use", to: "/terms-of-use" },
 ] as const;
 
 export function SiteFooter() {
@@ -18,8 +20,8 @@ export function SiteFooter() {
       <div className="mx-auto max-w-[1440px] px-5 pt-14 sm:px-8 sm:pt-20 lg:px-14 xl:px-20">
         <div className="grid gap-12 pb-14 md:grid-cols-2 lg:grid-cols-[1.25fr_0.75fr_0.8fr] lg:gap-20">
           <div>
-            <div className="inline-flex rounded-sm bg-background px-4 py-3">
-              <Logo className="w-52" />
+            <div className="inline-flex rounded-sm bg-background p-3">
+              <Logo className="h-20 w-auto" />
             </div>
             <p className="mt-6 max-w-sm text-sm leading-7 text-background/65">
               Protecting communities through expert food safety consulting and professional
@@ -85,16 +87,22 @@ export function SiteFooter() {
         </div>
         <div className="flex flex-col gap-3 border-t border-background/15 py-6 text-xs text-background/45 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} BH FS Consulting Services LLC. All rights reserved.</p>
-          <p>
-            Food Safety{" "}
-            <span aria-hidden="true" className="mx-2">
-              •
-            </span>{" "}
-            Quality Assurance{" "}
-            <span aria-hidden="true" className="mx-2">
-              •
-            </span>{" "}
-            Sanitation
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span>
+              Food Safety{" "}
+              <span aria-hidden="true" className="mx-1.5">
+                •
+              </span>{" "}
+              Quality Assurance{" "}
+              <span aria-hidden="true" className="mx-1.5">
+                •
+              </span>{" "}
+              Sanitation
+            </span>
+            <span aria-hidden="true" className="hidden sm:inline">
+              |
+            </span>
+            <span>Designed &amp; developed by Builtium</span>
           </p>
         </div>
       </div>

@@ -1,17 +1,9 @@
+import { Link } from "@tanstack/react-router";
 import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
 import { useRef, useState, type FormEvent } from "react";
 
 import { email, phoneDisplay, phoneHref } from "@/data/site";
-import { enquirySchema } from "@/lib/enquiry-schema";
-
-const services = [
-  "Food Safety Consulting",
-  "HACCP Support",
-  "SQF Certification Support",
-  "Janitorial & Sanitation",
-  "Sanitation Program Development",
-  "Other / Not Sure",
-] as const;
+import { enquirySchema, enquiryServices } from "@/lib/enquiry-schema";
 
 type Status = "idle" | "submitting" | "success" | "error" | "preview";
 type FieldErrors = Partial<
@@ -75,12 +67,15 @@ export function EnquiryForm() {
     body.set("form-name", "consultation");
 
     try {
-      const response = await fetch("/", {
+      const response = await fetch("/netlify-form.html", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: body.toString(),
       });
-      if (!response.ok) throw new Error("Enquiry submission was not accepted");
+      const responseBody = await response.text();
+      if (!response.ok || !responseBody.includes("Your form submission has been received.")) {
+        throw new Error("Enquiry submission was not accepted");
+      }
       form.reset();
       setStatus("success");
     } catch {
@@ -97,7 +92,7 @@ export function EnquiryForm() {
       ref={formRef}
       name="consultation"
       method="POST"
-      action="/contact"
+      action="/netlify-form.html"
       data-netlify="true"
       data-netlify-honeypot="bot-field"
       noValidate
@@ -216,16 +211,29 @@ export function EnquiryForm() {
         <label htmlFor="service" className="text-sm font-semibold">
           Service Required
         </label>
-        <select id="service" name="service" className={inputClass} defaultValue="">
+        <select
+          id="service"
+          name="service"
+          aria-invalid={Boolean(errors.service)}
+          aria-describedby={errors.service ? "service-error" : undefined}
+          onChange={() => clearError("service")}
+          className={inputClass}
+          defaultValue=""
+        >
           <option value="" disabled>
             Select a service
           </option>
-          {services.map((service) => (
+          {enquiryServices.map((service) => (
             <option key={service} value={service}>
               {service}
             </option>
           ))}
         </select>
+        {errors.service && (
+          <p id="service-error" className="mt-2 text-sm text-destructive">
+            {errors.service}
+          </p>
+        )}
       </div>
 
       <div className="mt-6">
@@ -277,6 +285,16 @@ export function EnquiryForm() {
           personal information.
         </p>
       </div>
+      <p className="mt-4 text-xs leading-5 text-muted-foreground">
+        By submitting this form, you acknowledge our{" "}
+        <Link
+          to="/privacy-policy"
+          className="font-semibold text-primary underline underline-offset-4 hover:text-accent"
+        >
+          Privacy Policy
+        </Link>
+        .
+      </p>
 
       <div aria-live="polite" aria-atomic="true" className="mt-6">
         {status === "success" && (

@@ -2,9 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { ArticleCard } from "@/components/ArticleCard";
 import { ConsultationCta } from "@/components/ConsultationCta";
-import { Eyebrow } from "@/components/SectionHeading";
+import { Eyebrow, SectionHeading } from "@/components/SectionHeading";
+import { StockPhoto } from "@/components/StockPhoto";
+import { images } from "@/data/images";
 import { articles } from "@/data/insights";
-import { pageHead } from "@/lib/seo";
+import { breadcrumbSchema, pageHead } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 const categories = ["All", "Food Safety", "Compliance", "Sanitation"] as const;
@@ -20,10 +22,16 @@ export const Route = createFileRoute("/insights/")({
   },
   head: () =>
     pageHead({
-      title: "Food Safety & Sanitation Insights | BH FS Consulting",
+      title: "Food Safety & Sanitation Resources | BH FS Consulting",
       description:
-        "Practical educational articles about HACCP, SQF certification preparation, written sanitation procedures and safer business operations.",
+        "Explore practical food safety, HACCP, SQF certification and commercial sanitation insights from BH FS Consulting.",
       path: "/insights",
+      schema: [
+        breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Insights", path: "/insights" },
+        ]),
+      ],
     }),
   component: InsightsPage,
 });
@@ -49,8 +57,9 @@ function InsightsPage() {
               Knowledge That Supports Safer Businesses.
             </h1>
             <p className="max-w-xl text-base leading-8 text-muted-foreground lg:pb-2">
-              Explore practical information about food safety, sanitation, compliance and the
-              systems that help businesses maintain safer operating environments.
+              Explore useful information and educational resources covering food safety systems,
+              HACCP planning, SQF certification preparation, sanitation procedures and commercial
+              hygiene practices.
             </p>
           </div>
         </div>
@@ -102,6 +111,30 @@ function InsightsPage() {
               )}
             </div>
           )}
+        </div>
+      </section>
+
+      <section className="px-5 pb-20 sm:px-8 sm:pb-28 lg:px-14 xl:px-20">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeading
+            eyebrow="FOOD SAFETY IN PRACTICE"
+            title="Ingredients, Processes and Risk."
+            copy="Understanding the foods and production environments behind everyday safety decisions."
+          />
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            <article className="overflow-hidden rounded-sm border border-border bg-card">
+              <div className="aspect-[16/9] overflow-hidden">
+                <StockPhoto image={images.peanuts} />
+              </div>
+              <p className="p-5 text-sm font-semibold">Peanuts and allergen awareness</p>
+            </article>
+            <article className="overflow-hidden rounded-sm border border-border bg-card">
+              <div className="aspect-[16/9] overflow-hidden">
+                <StockPhoto image={images.foodProduction} />
+              </div>
+              <p className="p-5 text-sm font-semibold">Vegetables and processing controls</p>
+            </article>
+          </div>
         </div>
       </section>
 

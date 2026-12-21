@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-labelledby="title desc">
+  <title id="title">BH FS Consulting logo</title>
+  <desc id="desc">A navy, teal, white and orange shield logo with BH above FS Consulting.</desc>
+  <defs>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0FA99B"/>
+      <stop offset="1" stop-color="#07877F"/>
+    </linearGradient>
+  </defs>
+  <path d="M95 78 H1105 V622 C1105 735 1000 850 600 1090 C200 850 95 735 95 622 Z" fill="#F28C00"/>
+  <path d="M122 105 H1078 V616 C1078 716 978 822 600 1058 C222 822 122 716 122 616 Z" fill="#FFFFFF"/>
+  <path d="M140 123 H1060 V611 C1060 700 963 800 600 1027 C237 800 140 700 140 611 Z" fill="#102C4B"/>
+  <path d="M160 590 H1040 C1028 687 934 781 600 986 C266 781 172 687 160 590 Z" fill="#07998F"/>
+  <rect x="150" y="565" width="900" height="58" fill="#F28C00"/>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700">
+    <text x="600" y="470" font-size="300" letter-spacing="10">BH</text>
+    <text x="600" y="815" font-size="230" letter-spacing="4">FS</text>
+  </g>
+  <text x="600" y="900" fill="#FFFFFF" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="400" letter-spacing="5">CONSULTING</text>
+</svg>

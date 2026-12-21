@@ -1,6 +1,6 @@
 export const phoneDisplay = "667-855-9947";
 export const phoneHref = "tel:+16678559947";
-export const email = "info@bridgh.net";
+export const email = "bhfs@bridgh.net";
 
 export const navigation = [
   { label: "Home", to: "/" },

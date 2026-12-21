@@ -14,20 +14,23 @@ import {
 
 import { ButtonLink } from "@/components/ButtonLink";
 import { ConsultationCta } from "@/components/ConsultationCta";
+import { FaqSection } from "@/components/FaqSection";
 import { FounderFeature } from "@/components/FounderFeature";
 import { Eyebrow, SectionHeading } from "@/components/SectionHeading";
 import { StockPhoto } from "@/components/StockPhoto";
+import { generalFaqs } from "@/data/faqs";
 import { images } from "@/data/images";
 import { audiences, foodSafetyServices, sanitationServices, trustPoints } from "@/data/site";
-import { pageHead } from "@/lib/seo";
+import { organizationSchema, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead({
-      title: "BH FS Consulting | Food Safety & Sanitation Experts",
+      title: "Food Safety Consulting & Sanitation Services | BH FS",
       description:
-        "Professional food safety consulting, HACCP support, SQF certification support and commercial sanitation services from BH FS Consulting.",
+        "BH FS Consulting provides food safety consulting, HACCP support, SQF certification assistance and professional commercial sanitation services.",
       path: "/",
+      schema: [organizationSchema],
     }),
   component: HomePage,
 });
@@ -97,9 +100,9 @@ function HomePage() {
           </div>
           <div className="relative min-h-[420px] overflow-hidden sm:min-h-[560px] lg:min-h-full">
             <StockPhoto
-              image={images.foodProduction}
+              image={images.poultryProcessing}
               eager
-              className="animate-enter-delay object-[52%_center]"
+              className="animate-enter-delay object-[50%_center]"
               sizes="(max-width: 1024px) 100vw, 46vw"
             />
             <div className="absolute right-5 bottom-5 left-5 max-w-sm border-l-4 border-accent bg-background/95 p-5 shadow-xl backdrop-blur sm:right-8 sm:bottom-8 sm:left-auto sm:p-6">
@@ -148,10 +151,10 @@ function HomePage() {
               businesses that serve their communities.
             </p>
             <p className="mt-5 leading-8 text-muted-foreground">
-              At BH FS Consulting, we understand the importance of getting these responsibilities
-              right. We combine scientific knowledge, professional experience and a disciplined
-              approach to help businesses strengthen food safety practices and maintain clean, safe
-              operating environments.
+              BH FS Consulting Services LLC provides professional food safety consulting and
+              janitorial sanitation services. With over 26 years of experience in food safety and
+              quality assurance, we help businesses strengthen food safety practices and maintain
+              cleaner, safer operating environments.
             </p>
           </div>
         </div>
@@ -332,6 +335,8 @@ function HomePage() {
           </div>
         </div>
       </section>
+
+      <FaqSection title="General Questions" faqs={generalFaqs} />
 
       <ConsultationCta />
     </>

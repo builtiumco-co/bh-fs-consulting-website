@@ -20,7 +20,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen flex-col bg-background px-5 py-8 sm:px-8">
-      <Logo className="w-52" />
+      <Logo className="h-20 w-auto" />
       <div className="mx-auto flex w-full max-w-4xl flex-1 items-center py-16">
         <div className="grid w-full gap-10 md:grid-cols-[0.7fr_1.3fr] md:items-center">
           <p
@@ -63,7 +63,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <main className="flex min-h-screen items-center justify-center bg-background px-5">
       <div className="max-w-lg text-center">
-        <Logo className="mx-auto mb-12 w-52" />
+        <Logo className="mx-auto mb-12 h-20 w-auto" />
         <h1 className="font-display text-4xl">This page didn’t load</h1>
         <p className="mt-4 leading-7 text-muted-foreground">
           Something went wrong. Please try again, or return to the homepage.
@@ -93,22 +93,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "BH FS Consulting | Food Safety & Sanitation Experts" },
-      {
-        name: "description",
-        content:
-          "Professional food safety consulting and commercial sanitation services from BH FS Consulting.",
-      },
       { name: "author", content: "BH FS Consulting Services LLC" },
       { name: "theme-color", content: "#f8f5ee" },
-      { property: "og:title", content: "BH FS Consulting Services LLC" },
-      { property: "og:description", content: "Protecting People. Strengthening Businesses." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "apple-touch-icon", href: "/favicon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
