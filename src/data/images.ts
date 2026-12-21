@@ -1,5 +1,6 @@
 import logoImage from "@/assets/bh-fs-consulting-logo.svg";
 import headshotImage from "@/assets/bridget pic.webp";
+import poultryProcessingHeroImage from "@/assets/poultry-processing-hero.jpg";
 import vegetableProcessingImage from "@/assets/vegetable-processing-plant-upscaled.webp";
 import vsbeSealImage from "@/assets/VSBE Program Seal.webp";
 import commercialKitchen800 from "@/assets/images/commercial-kitchen-800.asset.json";
@@ -12,8 +13,6 @@ import foodProduction800 from "@/assets/images/food-production-800.asset.json";
 import foodProduction1600 from "@/assets/images/food-production-1600.asset.json";
 import peanuts800 from "@/assets/images/peanuts-800.asset.json";
 import peanuts1600 from "@/assets/images/peanuts-1600.asset.json";
-import poultryProcessing800 from "@/assets/images/poultry-processing-800.asset.json";
-import poultryProcessing1280 from "@/assets/images/poultry-processing-1280.asset.json";
 import restaurantTraining800 from "@/assets/images/restaurant-training-800.asset.json";
 import restaurantTraining1600 from "@/assets/images/restaurant-training-1600.asset.json";
 import sanitationDetail800 from "@/assets/images/sanitation-detail-800.asset.json";
@@ -53,14 +52,14 @@ function stockImage(
 // Temporary photography. Replace these centralized pointers with approved
 // client photography when it becomes available.
 export const images = {
-  poultryProcessing: stockImage(
-    poultryProcessing800,
-    poultryProcessing1280,
-    "Poultry processing worker inspecting chickens on a commercial processing line",
-    "https://i.ytimg.com/vi/OZWYW7u11LI/maxresdefault.jpg",
-    1280,
-    720,
-  ),
+  poultryProcessing: {
+    src: poultryProcessingHeroImage,
+    srcSet: poultryProcessingHeroImage,
+    alt: "Poultry processing worker inspecting chickens on a commercial processing line",
+    source: "",
+    width: 1152,
+    height: 864,
+  },
   restaurantTraining: stockImage(
     restaurantTraining800,
     restaurantTraining1600,

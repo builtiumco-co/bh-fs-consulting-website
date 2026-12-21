@@ -291,9 +291,6 @@ function HomePage() {
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-20">
           <div className="relative aspect-[5/4] overflow-hidden rounded-sm">
             <StockPhoto image={images.commercialKitchen} />
-            <p className="absolute bottom-0 left-0 bg-background px-5 py-3 text-xs font-semibold text-muted-foreground">
-              Relevant industries, not a client list.
-            </p>
           </div>
           <div>
             <SectionHeading
