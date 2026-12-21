@@ -102,7 +102,17 @@ export function SiteFooter() {
             <span aria-hidden="true" className="hidden sm:inline">
               |
             </span>
-            <span>Designed &amp; developed by Builtium</span>
+            <span>
+              Designed &amp; developed by{" "}
+              <a
+                href="https://builtiumco.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-background/30 underline-offset-4 transition-colors hover:text-background hover:decoration-background"
+              >
+                Builtium
+              </a>
+            </span>
           </p>
         </div>
       </div>
