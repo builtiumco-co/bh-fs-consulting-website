@@ -1,6 +1,6 @@
 import logoImage from "@/assets/bh-fs-consulting-logo.svg";
 import headshotImage from "@/assets/bridget pic.webp";
-import poultryProcessingHeroImage from "@/assets/poultry-processing-hero.jpg";
+import poultryProcessingHeroImage from "@/assets/poultry-modern-house-hero.webp";
 import vegetableProcessingImage from "@/assets/vegetable-processing-plant-upscaled.webp";
 import vsbeSealImage from "@/assets/VSBE Program Seal.webp";
 import commercialKitchen800 from "@/assets/images/commercial-kitchen-800.asset.json";
@@ -55,7 +55,7 @@ export const images = {
   poultryProcessing: {
     src: poultryProcessingHeroImage,
     srcSet: poultryProcessingHeroImage,
-    alt: "Poultry processing worker inspecting chickens on a commercial processing line",
+    alt: "Healthy white chickens inside a bright, clean modern poultry house with natural daylight and automated feeding lines",
     source: "",
     width: 1152,
     height: 864,
